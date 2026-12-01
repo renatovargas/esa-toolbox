@@ -42,6 +42,19 @@ positive as warming continues [@ricke2018]. Malta is not in the database, so it 
 treats the European Union as one unit, since climate policy is set at that level, so it gives no value for the Member States and
 cannot value their flows.
 
+## A second case with a fixed discount rate
+
+The value of a country depends on the damage function and on the discount rate, and the database offers several of each. A second
+case therefore values the same flows with the long-run damage function of @burke2015, which adds the effect of temperature on
+growth over the following five years, the pathway SSP2 with the forcing RCP 4.5, and a fixed discount rate of 3 percent, a common
+convention in applied valuation. The other settings are those of the reference case. Its values come from the same database and
+pass through the same conversion to euros, and they are reported beside those of the reference case and do not replace them.
+[Among the {{< fact cscc_dr3_countries >}} countries with a value in this case, the number with a negative median is
+{{< fact cscc_dr3_negative >}}, and the number with a negative low value is {{< fact cscc_dr3_low_negative >}}. The medians range from EUR {{< fact cscc_dr3_min_eur >}} per tonne of
+CO2 in {{< fact cscc_dr3_min_country >}} to EUR {{< fact cscc_dr3_max_eur >}} in {{< fact cscc_dr3_max_country >}} and add up to
+EUR {{< fact cscc_dr3_eu_sum_eur >}}, against a global median of US\$ {{< fact cscc_dr3_world_usd >}} of 2005, which is EUR
+{{< fact cscc_dr3_world_eur >}} of 2023.]{.content-visible when-meta="results"}
+
 ## From US dollars to euros
 
 The database expresses the values in US dollars of 2005 per tonne of CO2. The valuation moves them to the euros of 2023 in the same
@@ -83,8 +96,8 @@ and high values in euros of 2023 (Ricke et al., 2018, reference case).
 ## Products
 
 **Workbook.** The workbook holds a sheet of prices, with the low, median and high value of each country in US dollars of 2005 and in
-euros of 2023, and sheets of the value of the actual flow and of the missed flow by country, in million euro at constant prices
-of 2010 and at current prices. Each sheet gives the low, central and high value of every reporting year, and its total row adds up
+euros of 2023 in both cases, and sheets of the value of the actual flow and of the missed flow by country, in million euro at
+constant prices of 2010 and at current prices. The sheets of the case with a fixed discount rate end in `_dr3`. Each sheet gives the low, central and high value of every reporting year, and its total row adds up
 the countries with a value. The physical flows are in the workbook of the carbon sequestration accounts.
 
 ## Checks

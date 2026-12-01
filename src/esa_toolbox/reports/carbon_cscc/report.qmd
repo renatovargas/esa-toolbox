@@ -39,7 +39,10 @@ country-level price, the actual flow of the European Union in {{< fact last_year
 million euro at constant 2010 prices, with a range from {{< fact cscc_value_low_2024 >}} to {{< fact cscc_value_high_2024 >}}
 million euro, against {{< fact cscc_global_bn_2024 >}} billion euro at the global price. The central value is close to zero because
 {{< fact cscc_negative >}} of the {{< fact cscc_countries >}} countries with a value have a negative country-level social cost of
-carbon, and the values of the others offset theirs.
+carbon, and the values of the others offset theirs. A second case, with the long-run damage function, the pathway SSP2 with RCP
+4.5 and a fixed discount rate of 3 percent, values the same flow in {{< fact last_year >}} at
+{{< fact cscc_dr3_value_median_2024 >}} million euro, with a range from {{< fact cscc_dr3_value_low_2024 >}} to
+{{< fact cscc_dr3_value_high_2024 >}} million euro.
 
 # Introduction
 
@@ -95,10 +98,39 @@ Actual flow in {{< fact last_year >}}, in thousand tonnes of CO2, and its value 
 global social cost of carbon of the carbon sequestration accounts, in million euro at constant 2010 prices.
 :::
 
+## The case with a fixed discount rate
+
+@tbl-eu-dr3 shows the same series in the second case. With the long-run damage function and a fixed discount rate of 3 percent,
+the central value of the actual flow is {{< fact cscc_dr3_value_median_2000 >}} million euro in 2000 and
+{{< fact cscc_dr3_value_median_2024 >}} million euro in 2024. The two cases differ in their damage function, their climate
+pathway and their discounting together, so the gap between them shows how strongly the value of a country depends on these
+choices. @tbl-countries-dr3 gives the value of each country in {{< fact last_year >}}, and @tbl-prices-dr3 the prices of this case.
+
+::: {#tbl-eu-dr3}
+{{< datatable cscc_dr3_eu_series >}}
+
+Actual flow of the EU27 and its value at the country-level social cost of carbon of the case with a fixed discount rate, and at the
+global social cost of carbon of the carbon sequestration accounts, in million euro at constant 2010 prices.
+:::
+
+::: {#tbl-countries-dr3}
+{{< datatable cscc_dr3_value_by_country >}}
+
+Actual flow in {{< fact last_year >}}, in thousand tonnes of CO2, and its value in the case with a fixed discount rate and at the
+global social cost of carbon of the carbon sequestration accounts, in million euro at constant 2010 prices.
+:::
+
+::: {#tbl-prices-dr3}
+{{< datatable cscc_dr3_prices >}}
+
+Country-level social cost of carbon per tonne of CO2 emitted in 2020 in the case with a fixed discount rate, median in US dollars of
+2005 as published, and low, median and high values in euros of 2023 (Ricke et al., 2018).
+:::
+
 # Limitations
 
 **Price.** The country-level social cost of carbon rests on one family of empirical damage functions, which relate growth to
-temperature, and on one scenario and one discount rate. Other damage functions in the same database give different values for each
+temperature, and each case uses one scenario and one discount rate. Other damage functions in the same database give different values for each
 country, and the sign of the value of several European countries changes between them [@ricke2018]. The values describe emissions
 of 2020 and serve every year of the series, as the global price of the carbon sequestration accounts does.
 

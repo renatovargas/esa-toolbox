@@ -31,10 +31,12 @@ sequestration accounts, `esa run carbon_cscc --force` values the new flows.
 
 : Inputs of the valuation at country-level social costs of carbon. {#tbl-fetch}
 
-`fetch_cscc` downloads the file `cscc_db_v2.csv` (27 MB) from the repository of the authors and keeps the rows of the reference case,
-one for each country and one for the world (`WLD`), with the 16.7 percent quantile, the median and the 83.3 percent quantile. It
-writes them to `store/cscc/cscc_reference_case.parquet`, records the date of retrieval, the address and the filter in
-`extracts.json`, and removes the download. The fetcher stops if the reference case does not give exactly one row for each country.
+`fetch_cscc` downloads the file `cscc_db_v2.csv` (27 MB) from the repository of the authors and keeps the rows of two cases, the
+reference case and the case with a fixed discount rate, which `CSCC_CASES` in the fetcher defines. Each case gives one row for each
+country and one for the world (`WLD`), with the 16.7 percent quantile, the median and the 83.3 percent quantile. The fetcher writes
+them to `store/cscc/cscc_reference_case.parquet` and `store/cscc/cscc_fixed_discount.parquet`, records the date of retrieval, the
+address and the filter of each in `extracts.json`, and removes the download. It stops if a case does not give exactly one row for
+each country.
 
 ## `accounts` {#code-accounts .unnumbered}
 
@@ -43,5 +45,5 @@ writes them to `store/cscc/cscc_reference_case.parquet`, records the date of ret
 Joins the values of the database to the Member States through their ISO3 codes in
 [eu27_countries.csv](https://github.com/renatovargas/esa-toolbox/blob/main/src/esa_toolbox/params/eu27_countries.csv), converts them
 to euros of 2023, and values the actual flow and the missed flow of `carbon_value_country_year.parquet` for each reporting year at
-the three quantiles. It writes `carbon_sequestration_cscc_results.xlsx` to `outputs/carbon_cscc/tables/`, runs the checks, and
+the three quantiles of each case. It writes `carbon_sequestration_cscc_results.xlsx` to `outputs/carbon_cscc/tables/`, runs the checks, and
 writes the facts and tables of the report.

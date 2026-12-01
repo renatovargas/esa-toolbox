@@ -56,7 +56,10 @@ def test_fetch_keeps_the_reference_case(tmp_path, monkeypatch):
             "bhm_sr,bootstrap,uncertain,SSP2,rcp60,1000,DEU,2,1p5,NA,-8,-5,-1\n"
             "bhm_sr,bootstrap,uncertain,SSP2,rcp60,1000,WLD,2,1p5,NA,177,417,806\n"
             "bhm_sr,bootstrap,uncertain,SSP2,rcp60,1000,DEU,NA,NA,3,1,2,3\n"
-            "bhm_lr,bootstrap,uncertain,SSP2,rcp60,1000,DEU,2,1p5,NA,9,9,9\n")
+            "bhm_lr,bootstrap,uncertain,SSP2,rcp60,1000,DEU,2,1p5,NA,9,9,9\n"
+            "bhm_lr,bootstrap,uncertain,SSP2,rcp45,1000,DEU,NA,NA,3,2,12,18\n"
+            "bhm_lr,bootstrap,uncertain,SSP2,rcp45,1000,WLD,NA,NA,3,315,820,1080\n"
+            "bhm_lr,bootstrap,uncertain,SSP2,rcp45,1000,DEU,2,1p5,NA,7,7,7\n")
 
     def fake_get(url, dest, log=print, timeout=0):
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -68,6 +71,8 @@ def test_fetch_keeps_the_reference_case(tmp_path, monkeypatch):
     fetch.fetch_cscc(d, tmp_path, log=lambda *_: None)
     t = pl.read_parquet(tmp_path / "cscc" / "cscc_reference_case.parquet")
     assert t["iso3"].to_list() == ["DEU", "WLD"] and t["cscc_median"].to_list() == [-5.0, 417.0]
+    f = pl.read_parquet(tmp_path / "cscc" / "cscc_fixed_discount.parquet")
+    assert f["iso3"].to_list() == ["DEU", "WLD"] and f["cscc_median"].to_list() == [12.0, 820.0]
     assert not (tmp_path / "cscc" / "_download").exists()
 
 

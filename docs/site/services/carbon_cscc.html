@@ -209,9 +209,10 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview"><span class="header-section-number">1.1</span> Overview</a></li>
   <li><a href="#the-country-level-social-cost-of-carbon" id="toc-the-country-level-social-cost-of-carbon" class="nav-link" data-scroll-target="#the-country-level-social-cost-of-carbon"><span class="header-section-number">1.2</span> The country-level social cost of carbon</a></li>
-  <li><a href="#from-us-dollars-to-euros" id="toc-from-us-dollars-to-euros" class="nav-link" data-scroll-target="#from-us-dollars-to-euros"><span class="header-section-number">1.3</span> From US dollars to euros</a></li>
-  <li><a href="#products" id="toc-products" class="nav-link" data-scroll-target="#products"><span class="header-section-number">1.4</span> Products</a></li>
-  <li><a href="#checks" id="toc-checks" class="nav-link" data-scroll-target="#checks"><span class="header-section-number">1.5</span> Checks</a></li>
+  <li><a href="#a-second-case-with-a-fixed-discount-rate" id="toc-a-second-case-with-a-fixed-discount-rate" class="nav-link" data-scroll-target="#a-second-case-with-a-fixed-discount-rate"><span class="header-section-number">1.3</span> A second case with a fixed discount rate</a></li>
+  <li><a href="#from-us-dollars-to-euros" id="toc-from-us-dollars-to-euros" class="nav-link" data-scroll-target="#from-us-dollars-to-euros"><span class="header-section-number">1.4</span> From US dollars to euros</a></li>
+  <li><a href="#products" id="toc-products" class="nav-link" data-scroll-target="#products"><span class="header-section-number">1.5</span> Products</a></li>
+  <li><a href="#checks" id="toc-checks" class="nav-link" data-scroll-target="#checks"><span class="header-section-number">1.6</span> Checks</a></li>
   </ul></li>
   <li><a href="#code-annex" id="toc-code-annex" class="nav-link" data-scroll-target="#code-annex">Code annex</a>
   <ul class="collapse">
@@ -259,8 +260,12 @@ window.Quarto = {
 <p>The values can be negative. A country whose climate is cooler than the temperature at which output peaks in the damage function gains output from moderate warming, so one more tonne of CO2 raises its output, and <span class="citation" data-cites="ricke2018">Ricke et al. (<a href="#ref-ricke2018" role="doc-biblioref">2018</a>)</span> find this for many rich northern countries in 2020. Sequestration in those countries then has a negative value in this valuation. The authors add that trade, migration and other links between countries can bring costs to a country whose own value is negative, and that most values turn positive as warming continues <span class="citation" data-cites="ricke2018">(<a href="#ref-ricke2018" role="doc-biblioref">Ricke et al., 2018</a>)</span>. Malta is not in the database, so it has no value.</p>
 <p><span class="citation" data-cites="tol2019">Tol (<a href="#ref-tol2019" role="doc-biblioref">2019</a>)</span> also estimates a social cost of carbon for most countries, with impact functions imputed from global estimates. That work treats the European Union as one unit, since climate policy is set at that level, so it gives no value for the Member States and cannot value their flows.</p>
 </section>
-<section id="from-us-dollars-to-euros" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="from-us-dollars-to-euros"><span class="header-section-number">1.3</span> From US dollars to euros</h2>
+<section id="a-second-case-with-a-fixed-discount-rate" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="a-second-case-with-a-fixed-discount-rate"><span class="header-section-number">1.3</span> A second case with a fixed discount rate</h2>
+<p>The value of a country depends on the damage function and on the discount rate, and the database offers several of each. A second case therefore values the same flows with the long-run damage function of <span class="citation" data-cites="burke2015">Burke et al. (<a href="#ref-burke2015" role="doc-biblioref">2015</a>)</span>, which adds the effect of temperature on growth over the following five years, the pathway SSP2 with the forcing RCP 4.5, and a fixed discount rate of 3 percent, a common convention in applied valuation. The other settings are those of the reference case. Its values come from the same database and pass through the same conversion to euros, and they are reported beside those of the reference case and do not replace them. </p>
+</section>
+<section id="from-us-dollars-to-euros" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="from-us-dollars-to-euros"><span class="header-section-number">1.4</span> From US dollars to euros</h2>
 <p>The database expresses the values in US dollars of 2005 per tonne of CO2. The valuation moves them to the euros of 2023 in the same way as the carbon sequestration accounts move their global price, with the consumer price index of the United States from 2005 to 2023 <span class="citation" data-cites="bls2023cpi">(<a href="#ref-bls2023cpi" role="doc-biblioref">U.S. Bureau of Labor Statistics, 2023</a>)</span>, a factor of 304.70/195.30, and the exchange rate of 2023, 1.0813 US dollars per euro <span class="citation" data-cites="ecb2023usd">(<a href="#ref-ecb2023usd" role="doc-biblioref">European Central Bank, 2023</a>)</span>. The database does not state whether its dollars are at market exchange rates or at purchasing power parity. Open question. The conversion treats them as US dollars.</p>
 <p>The price <span class="math inline">\(P_{c}\)</span> of country <span class="math inline">\(c\)</span> in 2023 euros is then a real value that stays the same in every year. As in the carbon sequestration accounts, the harmonised index of consumer prices <span class="math inline">\(H\)</span> of the European Union <span class="citation" data-cites="eurostat2026hicp">(<a href="#ref-eurostat2026hicp" role="doc-biblioref">Eurostat, 2026</a>)</span> moves it to the euros of each year <span class="math inline">\(t\)</span>, and the deflator to the prices of 2010.</p>
 <p><span id="eq-value"><span class="math display">\[
@@ -269,12 +274,12 @@ V^{\text{constant}}_{c,t} = V^{\text{current}}_{c,t}\, \frac{H_{2010}}{H_t}
 \tag{1}\]</span></span></p>
 <p>Here <span class="math inline">\(F_{c,t}\)</span> is the actual flow of the country in tonnes of CO2. The missed flow is valued in the same way. The total of the European Union adds up the values of its countries, each at its own price, and leaves out Malta<span data-unless-meta="results">&nbsp;(see the stage <a href="#code-accounts"><code>accounts</code></a> in the code annex)</span>.</p>
 </section>
-<section id="products" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="products"><span class="header-section-number">1.4</span> Products</h2>
-<p><strong>Workbook.</strong> The workbook holds a sheet of prices, with the low, median and high value of each country in US dollars of 2005 and in euros of 2023, and sheets of the value of the actual flow and of the missed flow by country, in million euro at constant prices of 2010 and at current prices. Each sheet gives the low, central and high value of every reporting year, and its total row adds up the countries with a value. The physical flows are in the workbook of the carbon sequestration accounts.</p>
+<section id="products" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="products"><span class="header-section-number">1.5</span> Products</h2>
+<p><strong>Workbook.</strong> The workbook holds a sheet of prices, with the low, median and high value of each country in US dollars of 2005 and in euros of 2023 in both cases, and sheets of the value of the actual flow and of the missed flow by country, in million euro at constant prices of 2010 and at current prices. The sheets of the case with a fixed discount rate end in <code>_dr3</code>. Each sheet gives the low, central and high value of every reporting year, and its total row adds up the countries with a value. The physical flows are in the workbook of the carbon sequestration accounts.</p>
 </section>
-<section id="checks" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="checks"><span class="header-section-number">1.5</span> Checks</h2>
+<section id="checks" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="checks"><span class="header-section-number">1.6</span> Checks</h2>
 <p>The run stops if the national flows do not cover the 27 Member States, if the database has no global value, if a median lies outside its two quantiles, or if a value differs from the flow times its price and deflator.</p>
 </section>
 </section>
@@ -319,12 +324,12 @@ Table&nbsp;1: Inputs of the valuation at country-level social costs of carbon.
 </div>
 </figure>
 </div>
-<p><code>fetch_cscc</code> downloads the file <code>cscc_db_v2.csv</code> (27 MB) from the repository of the authors and keeps the rows of the reference case, one for each country and one for the world (<code>WLD</code>), with the 16.7 percent quantile, the median and the 83.3 percent quantile. It writes them to <code>store/cscc/cscc_reference_case.parquet</code>, records the date of retrieval, the address and the filter in <code>extracts.json</code>, and removes the download. The fetcher stops if the reference case does not give exactly one row for each country.</p>
+<p><code>fetch_cscc</code> downloads the file <code>cscc_db_v2.csv</code> (27 MB) from the repository of the authors and keeps the rows of two cases, the reference case and the case with a fixed discount rate, which <code>CSCC_CASES</code> in the fetcher defines. Each case gives one row for each country and one for the world (<code>WLD</code>), with the 16.7 percent quantile, the median and the 83.3 percent quantile. The fetcher writes them to <code>store/cscc/cscc_reference_case.parquet</code> and <code>store/cscc/cscc_fixed_discount.parquet</code>, records the date of retrieval, the address and the filter of each in <code>extracts.json</code>, and removes the download. It stops if a case does not give exactly one row for each country.</p>
 </section>
 <section id="code-accounts" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="code-accounts"><code>accounts</code></h2>
 <p><a href="https://github.com/renatovargas/esa-toolbox/blob/main/src/esa_toolbox/services/carbon_cscc/tables.py">tables.py</a>, <a href="https://github.com/renatovargas/esa-toolbox/blob/main/src/esa_toolbox/accounts.py">accounts.py</a>, <a href="https://github.com/renatovargas/esa-toolbox/blob/main/src/esa_toolbox/workbook.py">workbook.py</a> · <code>esa run carbon_cscc -s accounts</code></p>
-<p>Joins the values of the database to the Member States through their ISO3 codes in <a href="https://github.com/renatovargas/esa-toolbox/blob/main/src/esa_toolbox/params/eu27_countries.csv">eu27_countries.csv</a>, converts them to euros of 2023, and values the actual flow and the missed flow of <code>carbon_value_country_year.parquet</code> for each reporting year at the three quantiles. It writes <code>carbon_sequestration_cscc_results.xlsx</code> to <code>outputs/carbon_cscc/tables/</code>, runs the checks, and writes the facts and tables of the report.</p>
+<p>Joins the values of the database to the Member States through their ISO3 codes in <a href="https://github.com/renatovargas/esa-toolbox/blob/main/src/esa_toolbox/params/eu27_countries.csv">eu27_countries.csv</a>, converts them to euros of 2023, and values the actual flow and the missed flow of <code>carbon_value_country_year.parquet</code> for each reporting year at the three quantiles of each case. It writes <code>carbon_sequestration_cscc_results.xlsx</code> to <code>outputs/carbon_cscc/tables/</code>, runs the checks, and writes the facts and tables of the report.</p>
 
 
 

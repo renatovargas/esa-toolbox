@@ -29,7 +29,7 @@ and the [fetchers](https://github.com/renatovargas/esa-toolbox/blob/main/src/esa
 | `eurostat_wood` | Forest volumes, output of forest trees and roundwood exports | @eurostat2026forvolefa; @eurostat2026forsupcp; @eurostat2026forbasic | wood, carbon | 0 |
 | `eurostat_carbon` | CO2 inventory by source sector | @eurostat2026envairgge | carbon | 0 |
 | `cbm` | Net annual increment of the carbon budget model | @pilli2021 | wood | 0.002 |
-| `cscc` | Country-level social cost of carbon, reference case, median and 16.7 and 83.3 percent quantiles for each country | @ricke2019db | carbon_cscc | 0.0001 |
+| `cscc` | Country-level social cost of carbon, reference case and a case with a fixed discount rate of 3 percent, median and 16.7 and 83.3 percent quantiles for each country | @ricke2019db | carbon_cscc | 0.0001 |
 
 : Inputs of the accounts. {#tbl-inputs}
 

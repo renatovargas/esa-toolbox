@@ -100,10 +100,11 @@ DATASETS = [
     Dataset("cbm", "Net annual increment of the carbon budget model (EFA FRA CBM data analysis)", "JRC",
             "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/EFA/EFA_FRA_CBM/LATEST/EFA_FRA_CBM_Data_analysis_20210121.xlsx",
             "http", ("jrc/EFA_FRA_CBM_Data_analysis_20210121.xlsx",), ("wood",), 0.002),
-    Dataset("cscc", "Country-level social cost of carbon, database version 2, reference case", "Ricke et al. (2018)",
-            "https://github.com/country-level-scc/cscc-database-2018", "cscc", ("cscc/cscc_reference_case.parquet",),
+    Dataset("cscc", "Country-level social cost of carbon, database version 2, reference case and a fixed discount rate",
+            "Ricke et al. (2018)", "https://github.com/country-level-scc/cscc-database-2018", "cscc",
+            ("cscc/cscc_reference_case.parquet", "cscc/cscc_fixed_discount.parquet"),
             ("carbon_cscc",), 0.0001,
-            note="Downloads the database (27 MB) and keeps the three quantiles of the reference case for each country."),
+            note="Downloads the database (27 MB) and keeps the three quantiles of two cases for each country."),
 ]
 
 BY_ID = {d.id: d for d in DATASETS}

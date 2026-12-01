@@ -13,6 +13,9 @@ Results affected: none. Pollination, wood and carbon keep their numbers and thei
   `esa fetch carbon_cscc` and `esa run carbon_cscc` run it.
 - New input `cscc`, which `esa fetch` builds from version 2 of the database of the authors.
 - `params/eu27_countries.csv` gains the ISO3 code of each Member State.
+- `carbon_cscc` adds a second case, with the BHM long-run damage function, SSP2 with RCP 4.5 and a fixed discount rate of 3
+  percent, in its own workbook sheets (suffix `_dr3`) and report section. The values of the reference case do not change. The
+  input `cscc` now keeps both cases, so `esa fetch carbon_cscc --force` brings the second one into an existing store.
 
 ## 0.2.0 (2026-11-16)
 
