@@ -503,6 +503,14 @@ euro area and of the other Member States, weighted with the country weights of t
 {{< fact hicp_estimated >}} are estimated in this run. The deflator runs from {{< fact deflator_2000 >}} for 2000 to
 {{< fact deflator_2024 >}} for 2024]{.content-visible when-meta="results"}[\ (see the stage [`accounts`](#code-accounts) in the code annex)]{.content-visible unless-meta="results"}.
 
+The accounts also give the values at current prices, so that the series is available in the prices of each period as well as in
+constant prices. We retrieved the production value at basic price at current prices from Eurostat dataset `aact_eaa01`
+[@eurostateaacurrent], with the same items and the same mean of the three years around each reporting year, and carried it to the
+actual flow and unmet demand through @eq-value, for the same countries, crops and years as the values at constant prices. These
+values move with crop prices as well as with the service, so the values at constant prices remain the measure of change over time.
+Eurostat revises the recent years of its accounts, and the two extracts can come from different releases, so the report lists the
+date of retrieval of each one.
+
 The two sources do not match perfectly. A production value in a country with no physical production has no contribution and
 receives no value[, which leaves out {{< fact unvalued_meur >}} million euro across all years and countries]{.content-visible when-meta="results"}. A country
 that reports production of a crop but no value for it has flow with no monetary counterpart[, which concerns
@@ -531,8 +539,8 @@ share of its expert-based suitability, and we attributed to cropland the small a
 **Workbook.** The workbook holds one sheet for each group of quantities and NUTS level. The potential sheets give the hectares of land
 with high potential (above 0.3) and medium potential (0.2 to 0.3), on all ecosystem types and on agroecosystems. The demand sheets give
 the area of pollinator-dependent crops in hectares, split into met and unmet demand. The flow sheets give the actual flow and the unmet
-demand in tonnes, and the value sheets give both in million euro at constant prices of 2010. A last group of sheets shares the actual
-flow among ecosystem types, as described above. The reporting years are the columns, and each sheet states its unit and caveats in its
+demand in tonnes, and the value sheets give both in million euro at constant prices of 2010. A further group of sheets shares the
+actual flow among ecosystem types, as described above, and the last group gives the values in million euro at current prices. The reporting years are the columns, and each sheet states its unit and caveats in its
 heading.
 
 **Maps.** There are eight maps for each reporting year on the 100 m grid, built as the previous section describes. They hold the

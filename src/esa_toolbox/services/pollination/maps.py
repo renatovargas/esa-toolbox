@@ -133,6 +133,12 @@ def maps_1km(ctx: Context) -> None:
                  "The flow of each kilometre is shared in proportion to the expert-based suitability of each ecosystem "
                  "type. This is the mapped flow, without the estimates of the Flow sheets, which include Croatia, Malta "
                  "and Cyprus. " + CROP_NOTE, eco_nuts.filter(pl.col("level") == lv), {e: f"{e} (t)" for e in names})
+    current = ctx.load("pollination_value_current_nuts_year")
+    for lv in ("NUTS0", "NUTS2", "NUTS3"):
+        wb.sheet(f"Value current {lv}", f"Actual flow and unmet demand in monetary terms, in million euro at current prices, {lv}",
+                 cn + " The production value is the mean of the three years around each reporting year, each at its own "
+                 "prices. Eurostat holds no production value for Croatia and Cyprus in 2000, so those cells are blank.",
+                 current.filter(pl.col("level") == lv), {"flow_cur_meur": "Actual flow", "unmet_cur_meur": "Unmet demand"})
     wb.close()
 
     sbe = (eco.join(regions.filter(pl.col("level") == "NUTS3").select("id"), on="id")

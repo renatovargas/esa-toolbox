@@ -153,6 +153,15 @@ The actual flow is worth {{< fact value_flow_bn_2024 >}} billion euro in 2024 at
 Value of dependent crops, of the actual flow and of unmet demand in the EU27. Values of 2024 use the crop area and yield of 2018.
 :::
 
+At current prices, the actual flow is worth {{< fact value_flow_current_bn_2024 >}} billion euro in 2024 and
+{{< fact value_flow_current_bn_2000 >}} billion euro in 2000 (@tbl-value-current). These values include the change in crop prices.
+
+::: {#tbl-value-current}
+{{< datatable value_eu_series_current >}}
+
+Value of dependent crops, of the actual flow and of unmet demand in the EU27, at current prices. Values of 2024 use the crop area and yield of 2018.
+:::
+
 ## Ecosystems that support the flow
 
 ::: {#tbl-ecosystems}

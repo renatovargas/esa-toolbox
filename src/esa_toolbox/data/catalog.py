@@ -90,6 +90,8 @@ DATASETS = [
     Dataset("eurostat_pollination", "Crop production and production value", "Eurostat",
             "apro_cpsh1, aact_eaa02", "eurostat",
             ("eurostat/pollination/production_crop.parquet", "eurostat/pollination/eaa_value_crop.parquet"), ("pollination",)),
+    Dataset("eurostat_pollination_current", "Crop production value at current prices", "Eurostat", "aact_eaa01", "eurostat",
+            ("eurostat/pollination/eaa_value_crop_current.parquet",), ("pollination",)),
     Dataset("eurostat_wood", "Forest volumes, value of forest trees and roundwood exports", "Eurostat",
             "for_vol_efa, for_sup_cp, for_basic", "eurostat",
             ("eurostat/wood/for_vol_efa_thsm3.parquet", "eurostat/wood/for_sup_cp_p1tr.parquet",

@@ -218,6 +218,8 @@ def fetch_eurostat(d: Dataset, store: Path, log) -> None:
              .pivot(on="unit", index=["geo", "year"], values="value")
              .rename({"THS_EUR": "exports_ths_eur", "THS_M3": "exports_ths_m3"}))
         _save(b.sort("geo", "year"), folder / "for_basic_rw_exports.parquet", meta("for_basic"))
+    elif d.id == "eurostat_pollination_current":
+        _save(eaa_value_crop("aact_eaa01", members), folder / "eaa_value_crop_current.parquet", meta("aact_eaa01"))
     elif service == "pollination":
         _fetch_eurostat_pollination(folder, members, meta)
 
@@ -238,8 +240,6 @@ def _window_mean(df: pl.DataFrame) -> pl.DataFrame:
 
 
 def _fetch_eurostat_pollination(folder: Path, members: list[str], meta) -> None:
-    from esa_toolbox.services.pollination.model import crops
-
     apro = eurostat_table("apro_cpsh1").filter(pl.col("geo").is_in(members))
     codes = pl.DataFrame(PRODUCTION_CODES, schema=["crop", "code", "sign"], orient="row")
 
@@ -263,14 +263,21 @@ def _fetch_eurostat_pollination(folder: Path, members: list[str], meta) -> None:
     prod = national("HPRD_HUMD_EU_THS_T", 1000, "production_t").join(
         national("AR_THS_HA", 1000, "area_ha"), on=["geo", "crop", "year"], how="full", coalesce=True)
     _save(prod, folder / "production_crop.parquet", meta("apro_cpsh1"))
+    _save(eaa_value_crop("aact_eaa02", members), folder / "eaa_value_crop.parquet", meta("aact_eaa02"))
+
+
+def eaa_value_crop(code: str, members: list[str]) -> pl.DataFrame:
+    """Production value at basic price of each crop group, in million euro, as the mean of the three years around
+    each reporting year. `aact_eaa02` holds the prices of the previous year and `aact_eaa01` current prices."""
+    from esa_toolbox.services.pollination.model import crops
+
     items = crops().select(crop="capri_code", code=pl.col("eaa_items").str.split(";")).explode("code")
-    eaa = (eurostat_table("aact_eaa02")
+    eaa = (eurostat_table(code)
            .filter((pl.col("unit") == "MIO_EUR") & (pl.col("indic_agr") == "PRD_BP") & pl.col("geo").is_in(members)
                    & pl.col("am_item").is_in(items["code"].to_list()))
            .select("geo", code="am_item", source_year="year", value="value"))
-    eaa = (_window_mean(eaa).join(items, on="code").group_by("geo", "crop", "year")
-           .agg(value_meur=pl.when(pl.col("value").is_not_null().any()).then(pl.col("value").sum())))
-    _save(eaa, folder / "eaa_value_crop.parquet", meta("aact_eaa02"))
+    return (_window_mean(eaa).join(items, on="code").group_by("geo", "crop", "year")
+            .agg(value_meur=pl.when(pl.col("value").is_not_null().any()).then(pl.col("value").sum())))
 
 
 # ---------------------------------------------------------------------------------------------------------

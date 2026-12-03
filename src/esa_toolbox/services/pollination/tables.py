@@ -397,6 +397,7 @@ def monetary(ctx: Context) -> None:
                         eur_per_t=pl.when(pl.col("total_t") > 0)
                         .then(pl.col("value_meur") * pl.col("deflator") * 1e6 / pl.col("total_t")).otherwise(0.0)))
     ctx.save(nv, "pollination_value_country_crop_year")
+    current = monetary_current(ctx, nv, combined, regions)
     unvalued = eaa.join(contribution.filter(pl.col("total_t") > 0), on=["geo", "crop", "year"], how="anti")["value_meur"].sum()
     no_value = 100 * contribution.join(eaa, on=["geo", "crop", "year"], how="anti")["flow_t"].sum() / contribution["flow_t"].sum()
     ctx.facts(unvalued_meur=(unvalued, 1), no_value_share=(no_value, 2))
@@ -415,6 +416,15 @@ def monetary(ctx: Context) -> None:
               tolerance=1e-4, allow_na=False)
     ctx.check(lv["NUTS3"], lv["NUTS0"], "Value of flow by NUTS3 against NUTS0", tolerance=1e-4, allow_na=False)
     ctx.save_checks("checks_monetary")
+    ms_cur = (current.group_by("year").agg(value=pl.col("value_cur_meur").sum(), flow=pl.col("flow_cur_meur").sum(),
+                                           unmet=pl.col("unmet_cur_meur").sum()).sort("year"))
+    ctx.table(ms_cur.rename({"year": "Year", "value": "Dependent crops, value (M EUR, current prices)",
+                             "flow": "Value of flow (M EUR, current prices)",
+                             "unmet": "Value of unmet demand (M EUR, current prices)"}), "value_eu_series_current", 1)
+    for r in ms_cur.iter_rows(named=True):
+        y = r["year"]
+        ctx.facts(**{f"value_flow_current_bn_{y}": (r["flow"] / 1000, 1),
+                     f"value_unmet_current_bn_{y}": (r["unmet"] / 1000, 1)})
 
     ms = (nv.group_by("year").agg(value=(pl.col("value_meur") * pl.col("deflator")).sum(), flow=pl.col("flow_meur2010").sum(),
                                   unmet=pl.col("unmet_meur2010").sum(), flow_prev=pl.col("flow_meur").sum()).sort("year"))
@@ -463,3 +473,35 @@ def monetary(ctx: Context) -> None:
     figures.dodged_bars(fd["geo"].to_list(), {"Actual flow": fd["flow"].to_list(), "Unmet demand": fd["unmet"].to_list()},
                         {"Actual flow": "#d97a3a", "Unmet demand": "#6b7f99"},
                         f"Million euro at constant 2010 prices, {last}", ctx.figure_path("pollination_value_country"))
+
+
+def monetary_current(ctx: Context, nv: pl.DataFrame, combined: pl.DataFrame, regions: pl.DataFrame) -> pl.DataFrame:
+    """The same values at current prices, from the production value of Eurostat at current prices, for the same
+    countries, crops and years as the values at constant prices. Returns the national table."""
+    cur = (pl.read_parquet(ctx.need("eurostat", "pollination", "eaa_value_crop_current.parquet"))
+           .with_columns(pl.col("year").cast(pl.Int64)).filter(pl.col("value_meur").is_not_null())
+           .rename({"value_meur": "value_cur_meur"}))
+    nc = (nv.select("geo", "crop", "year", "dependency", "total_t", "contribution", "unmet_share")
+          .join(cur, on=["geo", "crop", "year"])
+          .with_columns(flow_cur_meur=pl.col("value_cur_meur") * pl.col("contribution").fill_null(0.0),
+                        unmet_cur_meur=pl.col("value_cur_meur") * pl.col("unmet_share"),
+                        eur_per_t_cur=pl.when(pl.col("total_t") > 0)
+                        .then(pl.col("value_cur_meur") * 1e6 / pl.col("total_t")).otherwise(0.0)))
+    ctx.save(nc, "pollination_value_current_country_crop_year")
+    missing = nv.join(cur, on=["geo", "crop", "year"], how="anti")
+    ctx.require(missing["value_meur"].abs().max() in (None, 0.0),
+                "Every country, crop and year with a value at constant prices has a value at current prices")
+    rv = (combined.join(nc.select("geo", "crop", "year", "eur_per_t_cur"), on=["geo", "crop", "year"])
+          .with_columns(flow_cur_meur=pl.col("flow_t") * pl.col("eur_per_t_cur") / 1e6,
+                        unmet_cur_meur=pl.col("unmet_t") * pl.col("eur_per_t_cur") / 1e6))
+    nuts = to_nuts_levels(rv, regions, ["year"], ["flow_cur_meur", "unmet_cur_meur"])
+    ctx.save(nuts, "pollination_value_current_nuts_year")
+    lv = nuts.group_by("level", "year").agg(v=pl.col("flow_cur_meur").sum()).pivot(on="level", index="year", values="v")
+    ctx.require(((nc["flow_cur_meur"] - nc["value_cur_meur"] * nc["dependency"]) <= 1e-6).all(),
+                "The value of the flow at current prices never exceeds the dependent share of production value")
+    ctx.check(rv["flow_cur_meur"].sum(), nc["flow_cur_meur"].sum(), "Value of flow at current prices, regions against countries",
+              tolerance=1e-4, allow_na=False)
+    ctx.check(rv["unmet_cur_meur"].sum(), nc["unmet_cur_meur"].sum(),
+              "Value of unmet demand at current prices, regions against countries", tolerance=1e-4, allow_na=False)
+    ctx.check(lv["NUTS3"], lv["NUTS0"], "Value of flow at current prices by NUTS3 against NUTS0", tolerance=1e-4, allow_na=False)
+    return nc

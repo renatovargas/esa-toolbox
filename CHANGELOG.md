@@ -4,7 +4,7 @@ Every version that can change a published number names the services it affects.
 
 ## Unreleased
 
-Results affected: none. Pollination, wood and carbon keep their numbers and their products.
+Results affected: none. Pollination, wood and carbon keep their numbers. Pollination adds values at current prices.
 
 - New service `carbon_cscc`, a separate valuation of the national actual and missed flows of carbon sequestration at the
   country-level social cost of carbon of Ricke et al. (2018), reference case, with low, central and high values. It reads the
@@ -16,6 +16,10 @@ Results affected: none. Pollination, wood and carbon keep their numbers and thei
 - `carbon_cscc` adds a second case, with the BHM long-run damage function, SSP2 with RCP 4.5 and a fixed discount rate of 3
   percent, in its own workbook sheets (suffix `_dr3`) and report section. The values of the reference case do not change. The
   input `cscc` now keeps both cases, so `esa fetch carbon_cscc --force` brings the second one into an existing store.
+- Pollination gives the value of the actual flow and of unmet demand at current prices as well as at 2010 prices, in three new
+  workbook sheets (`Value current NUTS0`, `NUTS2`, `NUTS3`) placed after the existing ones and in a new table of the report. The
+  values come from the production value at current prices of Eurostat `aact_eaa01`, a new input `eurostat_pollination_current`,
+  which `esa fetch pollination` adds to an existing store. The existing sheets and numbers do not change.
 
 ## 0.2.0 (2026-11-16)
 

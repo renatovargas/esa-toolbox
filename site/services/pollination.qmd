@@ -74,7 +74,7 @@ are left out. The presence thresholds of the species are in
 **Crops.** `fetch_capri` reads area and yield of the ten crop groups from the catalogue for 2000, 2006, 2012 and 2018 and writes one
 stack of each per year, with three decimals.
 
-**Eurostat.** `fetch_eurostat` reads `apro_cpsh1` and `aact_eaa02`, groups their items into the crop groups and takes the mean of the
+**Eurostat.** `fetch_eurostat` reads `apro_cpsh1`, `aact_eaa02` and `aact_eaa01`, groups their items into the crop groups and takes the mean of the
 three years around each reporting year. The price index comes from `prc_hicp_aind`, with the years before 2000 estimated as the section
 on valuation explains, which also reads the country weights of `prc_hicp_cow`.
 
@@ -107,7 +107,7 @@ The layer of a year is the published layer of 2012 plus the change of this proje
 
 [tables.py](https://github.com/renatovargas/esa-toolbox/blob/main/src/esa_toolbox/services/pollination/tables.py), [model.py](https://github.com/renatovargas/esa-toolbox/blob/main/src/esa_toolbox/services/pollination/model.py) · `esa run pollination -s accounts`
 
-Adds the 1 km layers up by NUTS3 region, scales the CAPRI crops to Eurostat production, estimates the production without a place on the map, builds the physical accounts, values them with the economic accounts for agriculture and deflates them to 2010 prices. It writes the small tables of the report and stops if a check fails.
+Adds the 1 km layers up by NUTS3 region, scales the CAPRI crops to Eurostat production, estimates the production without a place on the map, builds the physical accounts, values them with the economic accounts for agriculture at current prices and at 2010 prices. It writes the small tables of the report and stops if a check fails.
 
 ## `maps_1km` {#code-maps_1km .unnumbered}
 
